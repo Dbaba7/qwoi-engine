@@ -102,7 +102,6 @@ class GameScene {
   }
 }
 
-
 const canvas = document.getElementById('game-canvas');
 canvas.width = 800;
 canvas.height = 600;
@@ -113,8 +112,8 @@ const assetManager = new AssetManager();
 
 engine.sceneManager = sceneManager;
 
-assetManager.loadImage('player', '/templates/platformer/assets/player.png');
-assetManager.loadImage('platform', '/templates/platformer/assets/platform.png');
+assetManager.loadImage('player', '/assets/player.png');
+assetManager.loadImage('platform', '/assets/platform.png');
 
 assetManager.preload().then(() => {
   const gameScene = new GameScene(assetManager);
