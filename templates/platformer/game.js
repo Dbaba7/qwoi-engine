@@ -2,23 +2,41 @@ import Qwoi from '../../src/core/Qwoi.js';
 import SceneManager from '../../src/scene/SceneManager.js';
 import AssetManager from '../../src/assets/AssetManager.js';
 import Sprite from '../../src/sprite/Sprite.js';
+import Physics from '../../src/physics/Physics.js';
 
 class Player extends Sprite {
   constructor(image, x, y) {
     super(image, x, y);
+    this.vx = 0;
     this.vy = 0;
-    this.gravity = 0.5;
+    this.speed = 200;
+    this.gravity = 800;
+    this.jumpForce = 400;
+    this.isGrounded = false;
   }
 
-  update(deltaTime) {
-    this.vy += this.gravity;
-    this.y += this.vy;
-
-    // simple ground check
-    if (this.y > 400) {
-      this.y = 400;
-      this.vy = 0;
+  update(deltaTime, input) {
+    // Horizontal movement
+    if (input.isKeyDown('ArrowLeft')) {
+      this.vx = -this.speed;
+    } else if (input.isKeyDown('ArrowRight')) {
+      this.vx = this.speed;
+    } else {
+      this.vx = 0;
     }
+
+    // Jumping
+    if (input.isKeyDown('Space') && this.isGrounded) {
+      this.vy = -this.jumpForce;
+      this.isGrounded = false;
+    }
+
+    // Apply gravity
+    this.vy += this.gravity * deltaTime;
+
+    // Update position
+    this.x += this.vx * deltaTime;
+    this.y += this.vy * deltaTime;
   }
 }
 
@@ -47,14 +65,29 @@ class GameScene {
     this.player = new Player(playerImg, 100, 100);
     this.platforms = [
       new Platform(platformImg, 0, 500),
-      new Platform(platformImg, 200, 500),
-      new Platform(platformImg, 400, 500),
+      new Platform(platformImg, 200, 400),
+      new Platform(platformImg, 400, 300),
     ];
   }
 
-  update(deltaTime) {
+  update(deltaTime, input) {
     if (this.player) {
-      this.player.update(deltaTime);
+      this.player.update(deltaTime, input);
+
+      // Collision detection
+      this.player.isGrounded = false;
+      this.platforms.forEach(platform => {
+        if (Physics.checkCollision(this.player, platform) && this.player.vy >= 0) {
+
+          // a small buffer to prevent getting stuck in the platform
+          const previousPlayerBottom = this.player.y + this.player.height - this.player.vy * deltaTime;
+          if (previousPlayerBottom <= platform.y) {
+            this.player.y = platform.y - this.player.height;
+            this.player.vy = 0;
+            this.player.isGrounded = true;
+          }
+        }
+      });
     }
   }
 

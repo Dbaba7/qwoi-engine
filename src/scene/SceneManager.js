@@ -35,10 +35,11 @@ export default class SceneManager {
   /**
    * Updates the current scene.
    * @param {number} deltaTime - The time since the last frame.
+   * @param {InputManager} inputManager - The input manager.
    */
-  update(deltaTime) {
+  update(deltaTime, inputManager) {
     if (this.currentScene && this.currentScene.update) {
-      this.currentScene.update(deltaTime);
+      this.currentScene.update(deltaTime, inputManager);
     }
   }
 

@@ -1,3 +1,5 @@
+import InputManager from '../input/InputManager.js';
+
 /**
  * The main Qwoi engine class.
  */
@@ -14,6 +16,7 @@ export default class Qwoi {
 
     this.sceneManager = null;
     this.assetManager = null;
+    this.inputManager = new InputManager();
   }
 
   /**
@@ -56,7 +59,7 @@ export default class Qwoi {
    */
   update(deltaTime) {
     if (this.sceneManager) {
-      this.sceneManager.update(deltaTime);
+      this.sceneManager.update(deltaTime, this.inputManager);
     }
   }
 

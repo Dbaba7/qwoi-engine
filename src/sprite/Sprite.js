@@ -31,4 +31,17 @@ export default class Sprite {
   draw(ctx) {
     ctx.drawImage(this.image, this.x, this.y);
   }
+
+  /**
+   * Gets the bounding box of the sprite.
+   * @returns {{x: number, y: number, width: number, height: number}} The bounding box.
+   */
+  getBoundingBox() {
+    return {
+      x: this.x,
+      y: this.y,
+      width: this.width,
+      height: this.height,
+    };
+  }
 }
